@@ -1,12 +1,7 @@
 #include <iostream>
 #include <filesystem>
 #include <opencv2/opencv.hpp>
-#include "digpaper/FeatureExtractor/FeatureExtractor.h"
-#include "digpaper/Optimizer/Optimizer.h"
-#include "digpaper/Mesh/Mesh.h"
-#include "digpaper/Dewarper/Dewarper.h"
-#include "digpaper/Utils/Utils.h"
-#include "digpaper/Metrics/Metrics.h"
+#include "digpaper/digpaper.h"
 
 namespace fs = std::filesystem;
 

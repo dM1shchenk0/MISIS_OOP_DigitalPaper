@@ -29,6 +29,9 @@ install(TARGETS task
         BUNDLE DESTINATION bin
 )
 
+install(FILES digitalpaper/digpaper/digpaper.h
+        DESTINATION include
+)
 
 install(FILES digitalpaper/digpaper/Mesh/Mesh.h
         DESTINATION include/Mesh

@@ -4,9 +4,15 @@
 #include "digpaper/Optimizer//Optimizer.h"
 #include "digpaper/Mesh/Mesh.h"
 
-int main() {
-    std::string inputPath = "C:/Users/slygr/CLionProjects/DigitalPaper/digitalpaper/data/input/1434x1801.jpg";
-    std::string outputPath = "C:/Users/slygr/CLionProjects/DigitalPaper/digitalpaper/data/results/resultest24.jpg";
+int main(int argc, char* argv[]) {
+    if (argc != 3) {
+        std::cerr << "Error: Invalid number of arguments." << std::endl;
+        std::cerr << "Usage: " << argv[0] << " <input_path> <output_path>" << std::endl;
+        return -1;
+    }
+
+    std::string inputPath = argv[1];
+    std::string outputPath = argv[2];
 
     cv::Mat image = cv::imread(inputPath);
     if (image.empty()) {

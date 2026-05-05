@@ -7,8 +7,16 @@
 #include "digpaper/Utils/Utils.h"
 #include "digpaper/Metrics/Metrics.h"
 
-int main() {
-    std::string inputPath = "C:/Users/slygr/CLionProjects/DigitalPaper/digitalpaper/data/input/1933x2386.jpg";
+int main(int argc, char* argv[]) {
+    if (argc != 3) {
+        std::cerr << "Error: Invalid number of arguments." << std::endl;
+        std::cerr << "Usage: " << argv[0] << " <input_path> <output_path>" << std::endl;
+        return -1;
+    }
+
+    std::string inputPath = argv[1];
+    std::string outputPath = argv[2];
+
     cv::Mat image = cv::imread(inputPath);
     if (image.empty()) return -1;
 
@@ -22,7 +30,8 @@ int main() {
     cv::Mat flatDoc = dp::Dewarper::warp(image, mesh, targetW, targetH);
     cv::Mat enhancedDoc = dp::Utils::enhanceDocument(flatDoc, true);
 
-    cv::imwrite("C:/Users/slygr/CLionProjects/DigitalPaper/digitalpaper/data/results/resultest36.jpg", enhancedDoc);
+    cv::imwrite(outputPath, enhancedDoc);
 
+    return 0;
 
 }

@@ -7,6 +7,8 @@ add_subdirectory(Utils)
 
 add_library(digpaper INTERFACE)
 
+target_include_directories(digpaper INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
 target_link_libraries(digpaper INTERFACE
         Mesh
         FeatureExtractor
