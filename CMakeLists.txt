@@ -74,3 +74,16 @@ install(DIRECTORY digitalpaper/data/test_results/
 )
 
 
+find_package(Doxygen)
+
+if(DOXYGEN_FOUND)
+    add_custom_target(doc
+            COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            COMMENT "Генерация Doxygen документации..."
+            VERBATIM
+    )
+else()
+    message(WARNING "Doxygen не найден! Цель 'doc' не создана.")
+endif()
+
